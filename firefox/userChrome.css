@@ -32,8 +32,26 @@
 
 /* Shorter tab strip, smaller text, titles fade out at the edge */
 :root {
-    --tab-min-height: 28px !important;
+    --tab-min-height: 22px !important;
+    --tab-block-margin: 0px !important;
 }
+#TabsToolbar,
+#TabsToolbar-customization-target,
+#tabbrowser-tabs,
+#tabbrowser-arrowscrollbox {
+    min-height: 0 !important;
+    padding-block: 0 !important;
+    margin-block: 0 !important;
+}
+.tabbrowser-tab,
+.tab-content {
+    padding-block: 0 !important;
+}
+.tab-icon-image {
+    width: 14px !important;
+    height: 14px !important;
+}
+
 .tab-label {
     font-size: 12px !important;
 }
