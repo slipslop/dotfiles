@@ -1,0 +1,109 @@
+/* ---------- Window and tab strip ---------- */
+
+/* macOS window buttons and the space before the tabs */
+.titlebar-buttonbox-container,
+.titlebar-spacer[type="pre-tabs"] {
+    display: none !important;
+}
+
+/* New tab button (Cmd+T) and tab close buttons (Cmd+W) */
+#tabs-newtab-button,
+#new-tab-button,
+.tab-close-button {
+    display: none !important;
+}
+
+/* Tabs: no box; the selected tab is bold, the others fade back */
+.tab-background {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+.tabbrowser-tab {
+    transition: opacity 120ms ease;
+}
+.tabbrowser-tab:not([selected]):not(:hover) {
+    opacity: 0.45;
+}
+.tabbrowser-tab[selected] .tab-label {
+    font-weight: 600 !important;
+}
+
+/* Shorter tab strip, smaller text, titles fade out at the edge */
+:root {
+    --tab-min-height: 28px !important;
+}
+.tab-label {
+    font-size: 12px !important;
+}
+.tab-label-container {
+    mask-image: linear-gradient(to right, black 85%, transparent) !important;
+}
+
+/* ---------- Toolbar ---------- */
+
+/* Hidden until the address bar has focus (Cmd+L, F6 or a new tab) */
+#nav-bar {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-inline-start: 0 !important;
+    margin-inline-start: 0 !important;
+    margin-top: calc(-1 * var(--urlbar-container-height, 40px)) !important;
+    opacity: 0;
+    pointer-events: none;
+    transition: margin-top 120ms ease, opacity 120ms ease !important;
+}
+#navigator-toolbox:focus-within #nav-bar {
+    margin-top: 0 !important;
+    opacity: 1;
+    pointer-events: auto;
+}
+#navigator-toolbox {
+    border-bottom: none !important;
+}
+
+/* Address bar first, flush against the left edge */
+#nav-bar-customization-target {
+    padding-inline-start: 0 !important;
+    margin-inline-start: 0 !important;
+}
+#urlbar-container {
+    order: -1 !important;
+    margin-inline-start: 0 !important;
+    padding-inline-start: 0 !important;
+}
+
+/* Buttons: back/forward, extensions, bookmark star (Cmd+D), flexible spaces */
+#back-button,
+#forward-button,
+#unified-extensions-button,
+#star-button-box,
+#nav-bar toolbarspring {
+    display: none !important;
+}
+
+/* ---------- Address bar ---------- */
+
+/* Search engine switcher (the Google "G" with the arrow) */
+#urlbar-searchmode-switcher,
+.searchmode-switcher,
+#urlbar-search-button {
+    display: none !important;
+}
+
+/* No border, background or focus outline */
+#urlbar {
+    --toolbar-field-border-color: transparent !important;
+    --toolbar-field-focus-border-color: transparent !important;
+    --focus-outline: none !important;
+    outline: none !important;
+}
+#urlbar-background,
+.urlbar-background {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
